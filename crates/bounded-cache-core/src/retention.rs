@@ -3,7 +3,7 @@
 //! `RetentionCore` is the pure decision surface the shell calls under its
 //! guard. It holds no locks, reads no clocks, and allocates nothing.
 
-use crate::bounds::{proportion_entries, PromotionThreshold, RetentionBounds};
+use crate::bounds::{PromotionThreshold, RetentionBounds, proportion_entries};
 
 /// Generation age that lets any node promote (strict LRU).
 const STRICT_LRU_AGE: u64 = 0;
@@ -129,7 +129,7 @@ impl RetentionCore {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::bounds::{Capacity, Proportion, PromotionThreshold, Watermarks};
+    use crate::bounds::{Capacity, PromotionThreshold, Proportion, Watermarks};
 
     fn bounds(capacity: u32, threshold: u32, high: u32, low: u32) -> RetentionBounds {
         RetentionBounds::new(

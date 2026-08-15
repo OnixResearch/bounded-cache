@@ -212,13 +212,22 @@ impl fmt::Display for InvalidBounds {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::ThresholdOutOfRange(value) => {
-                write!(formatter, "promotion threshold {value} exceeds {MAX_PERCENT}")
+                write!(
+                    formatter,
+                    "promotion threshold {value} exceeds {MAX_PERCENT}"
+                )
             }
             Self::ProportionOutOfRange(value) => {
-                write!(formatter, "watermark percentage {value} exceeds {MAX_PERCENT}")
+                write!(
+                    formatter,
+                    "watermark percentage {value} exceeds {MAX_PERCENT}"
+                )
             }
             Self::ReversedWatermarks { high, low } => {
-                write!(formatter, "high watermark {high} is below low watermark {low}")
+                write!(
+                    formatter,
+                    "high watermark {high} is below low watermark {low}"
+                )
             }
             Self::ZeroShardMinimum => write!(formatter, "minimum items per shard is zero"),
             Self::ZeroShardCount => write!(formatter, "target shard count is zero"),
@@ -257,7 +266,10 @@ mod tests {
 
     #[test]
     fn threshold_extremes_positive() {
-        assert_eq!(PromotionThreshold::new(0).unwrap(), PromotionThreshold::STRICT_LRU);
+        assert_eq!(
+            PromotionThreshold::new(0).unwrap(),
+            PromotionThreshold::STRICT_LRU
+        );
         assert_eq!(
             PromotionThreshold::new(100).unwrap(),
             PromotionThreshold::FIFO

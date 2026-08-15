@@ -53,7 +53,9 @@ pub fn plan_shards(
         });
     }
     let capacity_supported = (total_capacity / min_items_per_shard).max(MIN_SHARD_COUNT);
-    let bounded = target_shard_count.min(capacity_supported).min(MAX_SHARD_COUNT);
+    let bounded = target_shard_count
+        .min(capacity_supported)
+        .min(MAX_SHARD_COUNT);
     let shard_count = floor_power_of_two(bounded).max(MIN_SHARD_COUNT);
     let per_shard_capacity = ceil_div(total_capacity, shard_count);
     Ok(ShardSizing {
@@ -150,10 +152,7 @@ mod tests {
 
     #[test]
     fn zero_target_shard_count_negative() {
-        assert_eq!(
-            plan_shards(1000, 64, 0),
-            Err(InvalidBounds::ZeroShardCount)
-        );
+        assert_eq!(plan_shards(1000, 64, 0), Err(InvalidBounds::ZeroShardCount));
     }
 
     #[test]

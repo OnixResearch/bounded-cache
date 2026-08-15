@@ -30,9 +30,11 @@ pub mod mix;
 pub mod retention;
 pub mod shards;
 
-pub use bounds::{Capacity, InvalidBounds, PromotionThreshold, Proportion, RetentionBounds, Watermarks};
-pub use buckets::{find_and_unlink, link_head, BucketError};
+pub use bounds::{
+    Capacity, InvalidBounds, PromotionThreshold, Proportion, RetentionBounds, Watermarks,
+};
+pub use buckets::{BucketError, find_and_unlink, link_head};
 pub use links::{FreeState, LinkError, LruLinks, LruState};
 pub use mix::mix_hash;
 pub use retention::{Promotion, RetentionCore};
-pub use shards::{plan_shards, DEFAULT_MIN_ITEMS_PER_SHARD, ShardSizing};
+pub use shards::{DEFAULT_MIN_ITEMS_PER_SHARD, ShardSizing, plan_shards};

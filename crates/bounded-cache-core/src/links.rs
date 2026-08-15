@@ -259,7 +259,10 @@ impl FreeState {
         };
         let length = next.len();
         if head as usize >= length {
-            return Err(LinkError { index: head, length });
+            return Err(LinkError {
+                index: head,
+                length,
+            });
         }
         let successor = next[head as usize];
         next[head as usize] = None;

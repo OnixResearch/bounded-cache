@@ -24,8 +24,8 @@
 use std::sync::Mutex;
 
 use bounded_cache_core::{
-    find_and_unlink, link_head, mix_hash, plan_shards, Capacity, FreeState, LruLinks, LruState,
-    Promotion, RetentionBounds, RetentionCore,
+    Capacity, FreeState, LruLinks, LruState, Promotion, RetentionBounds, RetentionCore,
+    find_and_unlink, link_head, mix_hash, plan_shards,
 };
 
 mod error;
@@ -120,7 +120,9 @@ impl<K, V> ShardInner<K, V> {
     }
 
     fn free_pop(&mut self) -> Option<u32> {
-        self.free.pop(&mut self.free_next).expect("free list head is in range")
+        self.free
+            .pop(&mut self.free_next)
+            .expect("free list head is in range")
     }
 
     fn free_push(&mut self, index: u32) {
@@ -159,10 +161,10 @@ impl<K, V> ShardInner<K, V> {
     /// Applies the core promotion decision when the node is not MRU head.
     fn maybe_promote(&mut self, index: u32) {
         let is_head = self.lru.head() == Some(index);
-        let should_promote = self.core.promotion(
-            self.generation,
-            self.last_promoted[index as usize],
-        ) == Promotion::Promote;
+        let should_promote = self
+            .core
+            .promotion(self.generation, self.last_promoted[index as usize])
+            == Promotion::Promote;
         if !is_head && should_promote {
             self.lru_unlink(index);
             self.lru_push_mru(index);
@@ -575,10 +577,10 @@ fn next_bucket_count(capacity: usize) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::Arc;
+    use std::sync::atomic::{AtomicUsize, Ordering};
 
-    use bounded_cache_core::{Proportion, PromotionThreshold, Watermarks};
+    use bounded_cache_core::{PromotionThreshold, Proportion, Watermarks};
 
     fn safe_bounds(capacity: u32, threshold: u32, high: u32, low: u32) -> RetentionBounds {
         RetentionBounds::new(
@@ -733,9 +735,14 @@ mod tests {
 
     #[test]
     fn multi_shard_bounds_respected() {
-        let cache = Cache::new(safe_bounds(200, 0, 90, 85), 64, 4, identity_hash()).expect("placed");
+        let cache =
+            Cache::new(safe_bounds(200, 0, 90, 85), 64, 4, identity_hash()).expect("placed");
         let policies = cache.policies();
-        assert_eq!(policies.len(), 2, "capacity 200 supports at most 3 shards -> 2");
+        assert_eq!(
+            policies.len(),
+            2,
+            "capacity 200 supports at most 3 shards -> 2"
+        );
         for snapshot in policies {
             assert_eq!(snapshot.capacity, 100);
         }

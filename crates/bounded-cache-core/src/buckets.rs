@@ -30,7 +30,10 @@ impl core::fmt::Display for BucketError {
     fn fmt(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         match self {
             Self::BucketIndexOutOfRange { bucket, length } => {
-                write!(formatter, "bucket {bucket} outside array of length {length}")
+                write!(
+                    formatter,
+                    "bucket {bucket} outside array of length {length}"
+                )
             }
             Self::NodeIndexOutOfRange { index, length } => {
                 write!(formatter, "node {index} outside array of length {length}")
