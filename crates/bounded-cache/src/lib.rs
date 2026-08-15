@@ -624,12 +624,12 @@ mod tests {
         // the first to go when the cache is full.
         let cache = Cache::new(safe_bounds(3, 0, 90, 85), 4, 1, identity_hash()).expect("placed");
         for key in 0..3u32 {
-            cache.insert(key, key.to_string());
+            assert!(cache.insert(key, key.to_string()));
         }
         // Touch key 0 so it is no longer the LRU end.
         cache.lookup(&0).expect("ok");
         // Inserting key 3 must evict key 1 (the new LRU end).
-        cache.insert(3, "3".to_string());
+        assert!(cache.insert(3, "3".to_string()));
         assert_eq!(cache.lookup(&1).expect("ok"), None);
         assert_eq!(cache.lookup(&0).expect("ok"), Some("0".to_string()));
         assert_eq!(cache.lookup(&3).expect("ok"), Some("3".to_string()));
@@ -640,11 +640,11 @@ mod tests {
         // Threshold 100 means FIFO: reads must not change eviction order.
         let cache = Cache::new(safe_bounds(3, 100, 90, 85), 4, 1, identity_hash()).expect("placed");
         for key in 0..3u32 {
-            cache.insert(key, key.to_string());
+            assert!(cache.insert(key, key.to_string()));
         }
         // Touching key 0 must NOT protect it.
         cache.lookup(&0).expect("ok");
-        cache.insert(3, "3".to_string());
+        assert!(cache.insert(3, "3".to_string()));
         assert_eq!(cache.lookup(&0).expect("ok"), None);
         assert_eq!(cache.lookup(&1).expect("ok"), Some("1".to_string()));
     }
@@ -684,12 +684,12 @@ mod tests {
             counter: Arc::clone(counter),
         };
         let cache = Cache::new(safe_bounds(2, 0, 90, 85), 4, 1, identity_hash()).expect("placed");
-        cache.insert(1, make(&drops));
-        cache.insert(2, make(&drops));
+        assert!(cache.insert(1, make(&drops)));
+        assert!(cache.insert(2, make(&drops)));
         // Evicts key 1's value.
-        cache.insert(3, make(&drops));
+        assert!(cache.insert(3, make(&drops)));
         // Replaces key 3's value; the replaced value must drop.
-        cache.insert(3, make(&drops));
+        assert!(cache.insert(3, make(&drops)));
         assert_eq!(drops.load(Ordering::SeqCst), 2);
         cache.remove(&2);
         assert_eq!(drops.load(Ordering::SeqCst), 3);
@@ -703,7 +703,7 @@ mod tests {
         // result must be at or above 85 and never below the low watermark.
         let cache = Cache::new(safe_bounds(100, 0, 90, 85), 4, 1, identity_hash()).expect("placed");
         for key in 0..100u32 {
-            cache.insert(key, key.to_string());
+            assert!(cache.insert(key, key.to_string()));
         }
         let trimmed = cache.trim(false);
         assert!(trimmed > 0);
@@ -716,7 +716,7 @@ mod tests {
     fn forced_trim_empties_shard() {
         let cache = Cache::new(safe_bounds(10, 0, 90, 85), 4, 1, identity_hash()).expect("placed");
         for key in 0..10u32 {
-            cache.insert(key, key.to_string());
+            assert!(cache.insert(key, key.to_string()));
         }
         let trimmed = cache.trim(true);
         assert_eq!(trimmed, 10);
@@ -740,7 +740,7 @@ mod tests {
             assert_eq!(snapshot.capacity, 100);
         }
         for key in 0..480u32 {
-            cache.insert(key, key.to_string());
+            assert!(cache.insert(key, key.to_string()));
         }
         let total = cache.len();
         assert!(total <= 200, "multi-shard total capacity honored");
