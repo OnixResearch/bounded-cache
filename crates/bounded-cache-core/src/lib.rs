@@ -1,4 +1,4 @@
-//! no_std deterministic retention-policy core for bounded concurrent caches.
+//! `no_std` deterministic retention-policy core for bounded concurrent caches.
 //!
 //! This crate owns the pure, deterministic decisions a bounded cache needs:
 //!
@@ -12,7 +12,7 @@
 //! - avalanche mixing of keys before shard routing.
 //!
 //! The core reads no clocks, performs no I/O, and holds no locks. All inputs
-//! arrive as values; all outputs are decision structs or plans. The std shell
+//! arrive as values; all outputs are decision structs or plans. The `std` shell
 //! crate owns shards, locks, counters, allocations, and release execution.
 
 #![no_std]
@@ -21,7 +21,7 @@
 /// Returns the placeholder workspace marker.
 ///
 /// The component change defines and implements the concrete decision types in
-/// this crate. This stub exists so the crate builds and its no_std boundary
+/// this crate. This stub exists so the crate builds and its `no_std` boundary
 /// stays under check while the change is open.
 #[must_use]
 pub fn placeholder() -> &'static str {
