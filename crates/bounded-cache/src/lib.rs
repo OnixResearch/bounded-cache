@@ -412,7 +412,12 @@ where
             loop {
                 let mut guard = shard.lock().expect("shard mutex poisoned");
                 let should_trim = force || guard.core.should_trim(guard.active);
-                if !should_trim || guard.core.reached_low_watermark(guard.active) {
+                if !should_trim {
+                    break;
+                }
+                // Watermark stopping applies only to proactive trimming.
+                // Forced trimming runs the shard to empty.
+                if !force && guard.core.reached_low_watermark(guard.active) {
                     break;
                 }
                 let Some(tail) = guard.lru.tail() else {
@@ -696,7 +701,11 @@ mod tests {
         assert!(cache.remove(&2));
         assert_eq!(drops.load(Ordering::SeqCst), 3);
         drop(cache);
-        assert_eq!(drops.load(Ordering::SeqCst), 5);
+        assert_eq!(
+            drops.load(Ordering::SeqCst),
+            4,
+            "all four created values dropped"
+        );
     }
 
     #[test]
