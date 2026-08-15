@@ -693,7 +693,7 @@ mod tests {
         // Replaces key 3's value; the replaced value must drop.
         assert!(cache.insert(3, make(&drops)));
         assert_eq!(drops.load(Ordering::SeqCst), 2);
-        cache.remove(&2);
+        assert!(cache.remove(&2));
         assert_eq!(drops.load(Ordering::SeqCst), 3);
         drop(cache);
         assert_eq!(drops.load(Ordering::SeqCst), 5);
