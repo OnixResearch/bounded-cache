@@ -22,4 +22,5 @@ missing_docs = "deny"
 [workspace.lints.clippy]
 all = { level = "deny", priority = -1 }
 pedantic = { level = "deny", priority = -1 }
+debug_assert_with_mut_call = "deny"
 module_name_repetitions = "allow"

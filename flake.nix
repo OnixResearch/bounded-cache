@@ -42,6 +42,22 @@
             version = "0.1.0";
             src = self;
             cargoLock.lockFile = ./Cargo.lock;
+            buildType = "debug";
+            checkType = "debug";
+            cargoBuildFlags = [ "--workspace" ];
+            cargoTestFlags = [ "--workspace" ];
+            installPhase = ''
+              touch "$out"
+            '';
+          };
+
+          cargo-test-release = rustPlatform.buildRustPackage {
+            pname = "bounded-cache-tests-release";
+            version = "0.1.0";
+            src = self;
+            cargoLock.lockFile = ./Cargo.lock;
+            buildType = "release";
+            checkType = "release";
             cargoBuildFlags = [ "--workspace" ];
             cargoTestFlags = [ "--workspace" ];
             installPhase = ''
