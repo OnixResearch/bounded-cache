@@ -2,3 +2,11 @@
 /result
 .direnv
 .envrc
+.vermilion/
+.lake/
+verification/generated/
+lakefile.lean
+lake-manifest.json
+lean-toolchain
+scripts/run_example.sh
+scripts/vrml_watch.sh
