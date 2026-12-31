@@ -1,6 +1,6 @@
 # Cairn policy provenance
 
-The local lifecycle policy is vendored from the reviewed Cairn source revision `fde71b298b61856936c35b701876d4933393f0df`.
+The local lifecycle policy is vendored from the reviewed Cairn source revision `94cf2c6ebcf2df56bab9db2abc27d8f140809290`.
 
 The files in this directory are copies of `cairn-policy/*.ncl` from that revision. The local policy carries no field-level edits: the repository's `crates/` layout is covered by the canonical `cairn-default` traceability profile and single-crate source roots by the canonical `trellis-rust` profile.
 
